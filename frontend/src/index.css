@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-ink-950 text-ink-100 font-sans;
+    margin: 0;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-ink-900; }
+  ::-webkit-scrollbar-thumb { @apply bg-ink-600 rounded-full; }
+}
+
+@layer components {
+  .card {
+    @apply bg-ink-900 border border-ink-800 rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply bg-gold-400 text-ink-950 font-semibold px-6 py-3 rounded-xl
+           hover:bg-gold-300 active:scale-95 transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply border border-ink-700 text-ink-200 font-medium px-6 py-3 rounded-xl
+           hover:bg-ink-800 active:scale-95 transition-all duration-150;
+  }
+
+  .input-field {
+    @apply w-full bg-ink-800 border border-ink-700 text-ink-100 rounded-xl px-4 py-3
+           placeholder:text-ink-500 focus:outline-none focus:border-gold-400
+           focus:ring-2 focus:ring-gold-400/20 transition-all duration-200;
+  }
+
+  .label {
+    @apply text-xs font-medium text-ink-400 uppercase tracking-wider mb-1.5 block;
+  }
+
+  .stat-positive { @apply text-emerald-400; }
+  .stat-negative { @apply text-rose-400; }
+}
